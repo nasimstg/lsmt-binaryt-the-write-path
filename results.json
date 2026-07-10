@@ -1,0 +1,19 @@
+{
+  "environment": {
+    "cpu": "AMD Ryzen 7 5700X (8 cores / 16 threads)",
+    "ram_to_docker_gib": 11.6,
+    "docker": "Docker Desktop 29.5.3, linux/amd64, overlayfs (WSL2 backend)",
+    "storage_note": "containers write to the Docker Desktop WSL2 virtual disk on the host drive",
+    "engines": {"pebble": "LSM, github.com/cockroachdb/pebble", "bolt": "B+tree, go.etcd.io/bbolt v1.5.0"},
+    "config": "valsize=100B, key=16B, batch=1000 (fsync per batch on fill), Pebble MemTableSize=64MiB, Pebble compression=OFF, seed=42",
+    "wa_metric": "device_write_bytes_fill from /proc/self/io write_bytes during the fill phase; WA = device_bytes / logical_bytes",
+    "date": "2026-06-30"
+  },
+  "runs": [
+    {"engine":"pebble","num_keys":100000,"fill_ops_sec":206781.71,"read_ops_sec":118704.68,"mixed_ops_sec":231240.02,"write_amplification":2.12,"space_amplification":1.74},
+    {"engine":"bolt","num_keys":100000,"fill_ops_sec":26105.53,"read_ops_sec":2059118.44,"mixed_ops_sec":63320.48,"write_amplification":28.20,"space_amplification":2.90},
+    {"engine":"pebble","num_keys":1000000,"fill_ops_sec":319941.82,"read_ops_sec":66205.50,"mixed_ops_sec":119457.57,"write_amplification":2.55,"space_amplification":2.58},
+    {"engine":"bolt","num_keys":1000000,"fill_ops_sec":27982.34,"read_ops_sec":1151945.61,"mixed_ops_sec":47915.72,"write_amplification":44.20,"space_amplification":1.89}
+  ],
+  "headline_scale": 1000000
+}
